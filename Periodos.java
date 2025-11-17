@@ -1,36 +1,33 @@
 // ATRIBUTOS: ID (codigo), NOME, SIGLA
 
-public class Periodos {
-    
-    //  ATRIBUTOS
-    private int codigo;
+// ATRIBUTOS: ID (codigo), NOME, SIGLA
+
+// Periodos agora estende EntidadeBase (herança) e implementa o método abstrato imprimir (sobrescrita/override)
+public class Periodos extends EntidadeBase {
+    //  ATRIBUTOS específicos de Periodos
     private String nome;
     private String sigla;
 
-    //  PROPRIEDADES 
-    public void setCodigo(int codigo) {
-        if (codigo <= 0) {
-            System.out.println("Código inválido (deve ser > 0).");
-            return;
-        }
-        this.codigo = codigo;
+    // Construtores (sobrecarga de construtores para demonstrar sobrecarga)
+    public Periodos() { }
+
+    public Periodos(int codigo) {
+        this.setCodigo(codigo);
     }
 
-    public int getCodigo() {
-        return this.codigo;
+    public Periodos(int codigo, String nome, String sigla) {
+        this.setCodigo(codigo);
+        this.setNome(nome);
+        this.setSigla(sigla);
     }
 
+    // Nome e Sigla com validação usando utilitário estático Validacao
     public void setNome(String nome) {
-        if (nome == null) {
-            System.out.println("Nome não pode ser nulo.");
-            return;
-        }
-        String n = nome.trim();
-        if (n.isEmpty() || n.length() < 3) {
+        if (!Validacao.validarTextoMinimo(nome, 3)) {
             System.out.println("Nome deve ter pelo menos 3 caracteres.");
             return;
         }
-        this.nome = n;
+        this.nome = nome.trim();
     }
 
     public String getNome() {
@@ -38,19 +35,33 @@ public class Periodos {
     }
 
     public void setSigla(String sigla) {
-        if (sigla == null) {
-            System.out.println("Sigla não pode ser nula.");
-            return;
-        }
-        String s = sigla.trim();
-        if (s.isEmpty() || s.length() < 3) {
+        if (!Validacao.validarTextoMinimo(sigla, 3)) {
             System.out.println("Sigla deve ter pelo menos 3 caracteres.");
             return;
         }
-        this.sigla = s;
+        this.sigla = sigla.trim();
     }
 
     public String getSigla() {
         return this.sigla;
+    }
+
+    // Implementação do método abstrato da superclasse: demonstra sobrescrita (override)
+    @Override
+    public void imprimir() {
+        System.out.println("Código: " + getCodigo() + " | Nome: " + getNome() + " | Sigla: " + getSigla());
+    }
+
+    // Sobrecarga do método imprimir para demonstrar sobrecarga
+    public void imprimir(boolean detalhado) {
+        if (detalhado) {
+            System.out.println("--- Detalhes do Período ---");
+            System.out.println("Código: " + getCodigo());
+            System.out.println("Nome: " + getNome());
+            System.out.println("Sigla: " + getSigla());
+            System.out.println("---------------------------");
+        } else {
+            imprimir();
+        }
     }
 }

@@ -9,7 +9,7 @@ public class PeriodosMenu {
 
     // METODO CONSTRUTOR
     public PeriodosMenu() {
-        this.teclado = new Scanner(System.in);
+        this.teclado = Entrada.TECLADO;
         this.banco = new PeriodosBanco();
         this.exibir();
     }
@@ -126,10 +126,11 @@ public class PeriodosMenu {
         }
 
         System.out.println("\nLista de Períodos:");
+        // Demonstração de polimorfismo: chamamos o método imprimir() definido na superclasse
+        // e sobrescrito (override) em Periodos. Se tivermos outras entidades, elas podem
+        // implementar seu próprio imprimir().
         for (Periodos p : lista) {
-            System.out.println("Código: " + p.getCodigo() + 
-                             " | Nome: " + p.getNome() + 
-                             " | Sigla: " + p.getSigla());
+            p.imprimir();
         }
     }
 
