@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CursosBanco {
-    private final List<Cursos> dados = new ArrayList<>();
+    private static final List<Cursos> dados = new ArrayList<>();
 
     public boolean adicionar(Cursos c) {
         if (c == null || c.getCodigo() <= 0) {

@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DisciplinasBanco {
-    private final List<Disciplinas> dados = new ArrayList<>();
+    private static final List<Disciplinas> dados = new ArrayList<>();
 
     public boolean adicionar(Disciplinas d) {
         if (d == null || d.getCodigo() <= 0) {

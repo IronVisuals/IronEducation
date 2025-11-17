@@ -7,7 +7,23 @@ POLIMORFISMO
 SOBRECARGA
 CLASSES ESTÁTICAS
 CLASSES ABSTRATAS
-SOBRESCRIÇÃO COM OVERRIDE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 OBJETIVOS: APLICAR TODOS ESSES MODELOS NO PROJETO, SEM PREJUDICAR O CODIGO OU QUEBRAR ELE.
 Comentar de forma simples, quando cada um desses metodos for implementado. Explicando de forma breve.

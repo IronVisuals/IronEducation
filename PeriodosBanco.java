@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PeriodosBanco {
-    private final List<Periodos> dados = new ArrayList<>();
+    private static final List<Periodos> dados = new ArrayList<>();
 
     public boolean adicionar(Periodos p) {
         if (p == null || p.getCodigo() <= 0) {
