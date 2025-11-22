@@ -1,8 +1,9 @@
-// EntidadeBase: demonstração de classe abstrata, encapsulamento e validação básica
-// - Classe abstrata (abstract)
-// - Contém a propriedade 'codigo' (encapsulada como protected) e validação no setter
-// - Declara método abstrato 'imprimir' que deve ser sobrescrito (override) nas subclasses
-
+/*
+ * EntidadeBase - classe abstrata base para entidades do sistema
+ * - Fornece o campo 'codigo' e seus getters/setters básicos
+ * - Declara o método abstrato 'imprimir' que as subclasses implementam
+ * Essa classe demonstra herança e encapsulamento.
+ */
 public abstract class EntidadeBase {
     protected int codigo; // protegido para permitir acesso controlado por subclasses
 

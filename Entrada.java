@@ -1,6 +1,9 @@
 import java.util.Scanner;
 
-// Scanner compartilhado para evitar múltiplas instâncias sobre System.in
+/*
+ * Entrada - fornece um Scanner único e compartilhado para ler do System.in
+ * Isso evita problemas ao criar múltiplos Scanner(System.in) em diferentes classes
+ */
 public final class Entrada {
     public static final Scanner TECLADO = new Scanner(System.in);
     private Entrada() {}

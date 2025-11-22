@@ -8,26 +8,27 @@ SOBRECARGA
 CLASSES ESTÁTICAS
 CLASSES ABSTRATAS
 
+NOVOS REQUISITOS 22.11
+MAR�AL
 
+CONTE�DO
+- Suporte aos alunos no desenvolvimento dos projetos.
 
+- Altera��o prova: No dia da prova ser� solicitado uma altera��o no projeto, esta altera��o dever� ser implementada antes da entrega do mesmo, sem esta altera��o a prova do aluno no que diz respeito ao Projeto n�o ser� corrigida.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-OBJETIVOS: APLICAR TODOS ESSES MODELOS NO PROJETO, SEM PREJUDICAR O CODIGO OU QUEBRAR ELE.
-Comentar de forma simples, quando cada um desses metodos for implementado. Explicando de forma breve.
-
-
-Alguns exemplos que vão ajudar:
+- Descri��o min�ma do conte�do POO que deve conter no projeto:
+	- Separa��o clara das entidades/classes de acordo com as responsabilidades;
+	- Dever� haver ao menos 3 CRUDs completos (um para cada m�dulo do projeto);
+	- Classe base;
+	- Heran�a;
+	- Encapsulamento;
+	- Sobrecarga de m�todos;
+	- Classes est�ticas;
+	- Classes abstratas;
+	- Sobrescri��o de m�todos (Override).
+	
+- Regras que devem conter no projeto (al�m das regras que voc� j� deve ter definido para seu projeto):
+	- GERA��O AUTOM�TICA DE C�DIGO - O campo C�DIGO de cada entidade dever� ser gerado autom�tico, ou seja, o usu�rio n�o dever� informa-lo.
+	- CONTADOR DE REGISTROS - No menu de op��es de cada m�dulo, dever� conter uma op��o que demontre quantos registros est�o gravados de cada m�dulo, para o desenvolvimento deste contator, os m�todos de ADICIONAR/REMOVER devem interagir com o mesmo.
+	- IMPRIMIR TODOS REGISTROS - Cada menu de intera��o dever� conter uma op��o que possibilite imprimir todos os registros cadastrados no banco.
 

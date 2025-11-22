@@ -1,4 +1,8 @@
-// Disciplinas estende EntidadeBase para reutilizar lógica de código e permitir polimorfismo
+/*
+ * Disciplinas - representa uma disciplina do curso
+ * - Estende EntidadeBase para herdar o campo 'codigo'
+ * - Define nome, sigla e observações, com validações simples
+ */
 public class Disciplinas extends EntidadeBase {
     private String nome;
     private String sigla;
@@ -6,12 +10,14 @@ public class Disciplinas extends EntidadeBase {
 
     public Disciplinas() { }
 
+    // Construtor com parâmetros (sobrecarga)
     public Disciplinas(int codigo, String nome, String sigla) {
         setCodigo(codigo);
         if (Validacao.validarTextoMinimo(nome,3)) this.nome = nome.trim();
         if (Validacao.validarTextoMinimo(sigla,2)) this.sigla = sigla.trim();
     }
 
+    // Define o nome (mínimo 3 caracteres)
     public void setNome(String nome){
         if (!Validacao.validarTextoMinimo(nome,3)){
             System.out.println("Nome inválido (mínimo 3 caracteres)");
@@ -21,6 +27,7 @@ public class Disciplinas extends EntidadeBase {
     }
     public String getNome(){return this.nome;}
 
+    // Define a sigla (mínimo 2 caracteres)
     public void setSigla(String sigla) {
         if (!Validacao.validarTextoMinimo(sigla, 2)){
             System.out.println("Sigla inválida (mínimo 2 caracteres)");

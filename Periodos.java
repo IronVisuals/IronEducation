@@ -1,8 +1,11 @@
 // ATRIBUTOS: ID (codigo), NOME, SIGLA
 
-// ATRIBUTOS: ID (codigo), NOME, SIGLA
-
-// Periodos agora estende EntidadeBase (herança) e implementa o método abstrato imprimir (sobrescrita/override)
+/*
+ * Periodos - entidade que representa um período acadêmico
+ * - Estende EntidadeBase para reutilizar o campo 'codigo'
+ * - Possui 'nome' e 'sigla' com validações simples
+ * - Implementa imprimir() para exibir seus campos (polimorfismo)
+ */
 public class Periodos extends EntidadeBase {
     //  ATRIBUTOS específicos de Periodos
     private String nome;
@@ -22,6 +25,7 @@ public class Periodos extends EntidadeBase {
     }
 
     // Nome e Sigla com validação usando utilitário estático Validacao
+    // Define o nome do período (mínimo 3 caracteres)
     public void setNome(String nome) {
         if (!Validacao.validarTextoMinimo(nome, 3)) {
             System.out.println("Nome deve ter pelo menos 3 caracteres.");
@@ -34,6 +38,7 @@ public class Periodos extends EntidadeBase {
         return this.nome;
     }
 
+    // Define a sigla do período (mínimo 3 caracteres)
     public void setSigla(String sigla) {
         if (!Validacao.validarTextoMinimo(sigla, 3)) {
             System.out.println("Sigla deve ter pelo menos 3 caracteres.");

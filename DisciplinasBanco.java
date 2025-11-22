@@ -3,11 +3,15 @@ import java.util.List;
 
 public class DisciplinasBanco {
     private static final List<Disciplinas> dados = new ArrayList<>();
+    private static int nextCodigo = 1;
 
     public boolean adicionar(Disciplinas d) {
-        if (d == null || d.getCodigo() <= 0) {
+        if (d == null) {
             System.out.println("Disciplina inválida.");
             return false;
+        }
+        if (d.getCodigo() <= 0) {
+            d.setCodigo(nextCodigo++);
         }
         if (!Validacao.validarTextoMinimo(d.getNome(),3)){
             System.out.println("Nome da disciplina inválido. Deve ter pelo menos 3 caracteres.");

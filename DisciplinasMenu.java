@@ -36,14 +36,14 @@ public class DisciplinasMenu {
 
 	private void cadastrar(){
 		Disciplinas d = new Disciplinas();
-		d.setCodigo(lerInt("Código: "));
+		System.out.println("(O código será gerado automaticamente)");
 		System.out.print("Nome: ");
 		d.setNome(teclado.nextLine());
 		System.out.print("Sigla: ");
 		d.setSigla(teclado.nextLine());
 		System.out.print("Observações: ");
 		d.setObservacoes(teclado.nextLine());
-		if (banco.adicionar(d)) System.out.println("Disciplina cadastrada com sucesso!");
+		if (banco.adicionar(d)) System.out.println("Disciplina cadastrada com sucesso! Código gerado: " + d.getCodigo());
 	}
 
 	private void remover(){

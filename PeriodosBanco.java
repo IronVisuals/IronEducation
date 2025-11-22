@@ -3,11 +3,16 @@ import java.util.List;
 
 public class PeriodosBanco {
     private static final List<Periodos> dados = new ArrayList<>();
+    private static int nextCodigo = 1; // gerador automático de códigos
 
     public boolean adicionar(Periodos p) {
-        if (p == null || p.getCodigo() <= 0) {
+        if (p == null) {
             System.out.println("Período inválido.");
             return false;
+        }
+        // Atribui código automático caso não tenha sido informado
+        if (p.getCodigo() <= 0) {
+            p.setCodigo(nextCodigo++);
         }
         // Validações adicionais para garantir que nome e sigla sejam válidos
         if (p.getNome() == null || p.getNome().trim().length() < 3) {

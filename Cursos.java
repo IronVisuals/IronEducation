@@ -1,8 +1,10 @@
 // ATRIBUTOS: ID (CODIGO), NOME, SIGLA , OBSERVACOES
 
-// ATRIBUTOS: ID (CODIGO), NOME, SIGLA , OBSERVACOES
-
-// Cursos agora estende EntidadeBase para manter consistência com Periodos
+/*
+ * Cursos - entidade que representa um curso
+ * - Extende EntidadeBase para herdar o campo 'codigo'
+ * - Contém nome, sigla e observações com validações simples
+ */
 public class Cursos extends EntidadeBase {
     private String nome;
     private String sigla;
@@ -11,11 +13,13 @@ public class Cursos extends EntidadeBase {
     public Cursos() { }
 
     public Cursos(int codigo, String nome, String sigla) {
+        // Construtor com parâmetros (sobrecarga)
         this.setCodigo(codigo);
         this.setNome(nome);
         this.setSigla(sigla);
     }
 
+    // Define o nome do curso (mínimo 3 caracteres)
     public void setNome(String nome){
         if (!Validacao.validarTextoMinimo(nome, 3)){
             System.out.println("Nome inválido (mínimo 3 caracteres)");

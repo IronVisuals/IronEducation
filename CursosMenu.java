@@ -35,15 +35,16 @@ public class CursosMenu {
 	}
 
 	private void cadastrar(){
+		// Cria um curso sem solicitar código (o banco gera automaticamente)
 		Cursos c = new Cursos();
-		c.setCodigo(lerInt("Código: "));
+		System.out.println("(O código será gerado automaticamente)");
 		System.out.print("Nome: ");
 		c.setNome(teclado.nextLine());
 		System.out.print("Sigla: ");
 		c.setSigla(teclado.nextLine());
 		System.out.print("Observações: ");
 		c.setObservacoes(teclado.nextLine());
-		if (banco.adicionar(c)) System.out.println("Curso cadastrado com sucesso!");
+		if (banco.adicionar(c)) System.out.println("Curso cadastrado com sucesso! Código gerado: " + c.getCodigo());
 	}
 
 	private void remover(){

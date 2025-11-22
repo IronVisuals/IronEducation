@@ -2,12 +2,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CursosBanco {
+    // Armazena cursos em memória; lista é estática para persistir durante a execução
     private static final List<Cursos> dados = new ArrayList<>();
+    private static int nextCodigo = 1; // gerador automático de códigos
 
+    // Tenta adicionar um curso; atribui código automaticamente se necessário
     public boolean adicionar(Cursos c) {
-        if (c == null || c.getCodigo() <= 0) {
+        if (c == null) {
             System.out.println("Curso inválido.");
             return false;
+        }
+        if (c.getCodigo() <= 0) {
+            c.setCodigo(nextCodigo++);
         }
         if (!Validacao.validarTextoMinimo(c.getNome(),3)){
             System.out.println("Nome do curso inválido. Deve ter pelo menos 3 caracteres.");

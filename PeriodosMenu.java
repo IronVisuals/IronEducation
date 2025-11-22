@@ -41,11 +41,11 @@ public class PeriodosMenu {
     }
 
     private void cadastrar() {
+        // Cria um novo período; o código será atribuído automaticamente pelo banco
         Periodos p = new Periodos();
-        
+
         System.out.println("\nNovo Período:");
-        System.out.print("Código: ");
-        p.setCodigo(lerInt("Código: "));
+        System.out.println("(O código será gerado automaticamente)");
 
         System.out.print("Nome: ");
         p.setNome(teclado.nextLine());
@@ -53,8 +53,9 @@ public class PeriodosMenu {
         System.out.print("Sigla: ");
         p.setSigla(teclado.nextLine());
 
+        // Tenta adicionar no banco; se bem sucedido, mostra o código gerado
         if (banco.adicionar(p)) {
-            System.out.println("Período cadastrado com sucesso!");
+            System.out.println("Período cadastrado com sucesso! Código gerado: " + p.getCodigo());
         }
     }
 
