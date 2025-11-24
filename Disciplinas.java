@@ -35,6 +35,24 @@ public class Disciplinas extends EntidadeBase {
         }
         this.sigla = sigla.trim();
     } 
+
+    /*Definindo a carga horaria (exemplo de possivel ajuste)
+
+    private int cargaHoraria;
+
+    public int getcargaHoraria() {
+        return cargaHoraria;
+    }
+
+    public void setCargaHoraria(int cargaHoraria) {
+        if (cargaHoraria <= 0) {
+            System.out.println("Carga Horária deve ser maior que 0");
+            return;
+        }
+        this.cargaHoraria = cargaHoraria;
+    }
+     */
+
     public String getSigla() {return this.sigla;}
 
     public void setObservacoes(String observacoes) {this.observacoes = observacoes;}

@@ -14,6 +14,7 @@ public class IronEducationMenu {
             System.out.println("1. Cursos");
             System.out.println("2. Disciplinas");
             System.out.println("3. Periodos");
+            System.out.println("4. Professores");
             System.out.println("9. Sair");
             opcao = lerInt("Digite a opção: ");
 
@@ -26,6 +27,10 @@ public class IronEducationMenu {
                     break;
                 case 3:
                     new PeriodosMenu();
+                    break;
+
+                case 4:
+                    new ProfessoresMenu();
                     break;
             }
 
